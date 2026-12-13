@@ -28,55 +28,10 @@ class _LifeoraAppState extends State<LifeoraApp> {
     widget.preferences.setBool('darkMode', isDark);
   }
 
-  @override
+    @override
   Widget build(BuildContext context) {
-    const seed = Color(0xFF668C7A);
-    return MaterialApp(
-      title: 'LIFEORA',
-      debugShowCheckedModeBanner: false,
-      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: seed,
-          brightness: Brightness.light,
-          surface: const Color(0xFFF7F8F5),
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF7F8F5),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(22),
-            side: const BorderSide(color: Color(0xFFE8ECE7)),
-          ),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF7F8F5),
-          surfaceTintColor: Colors.transparent,
-        ),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: seed,
-          brightness: Brightness.dark,
-          surface: const Color(0xFF151A18),
-        ),
-        scaffoldBackgroundColor: const Color(0xFF101412),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          color: const Color(0xFF1B231F),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(22),
-            side: const BorderSide(color: Color(0xFF2B3931)),
-          ),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF101412),
-          surfaceTintColor: Colors.transparent,
-        ),
-      ),
+    return LifeoraAppConfig(
+      isDark: isDark,
       home: HomeShell(
         isDark: isDark,
         onToggleTheme: toggleTheme,
@@ -84,8 +39,7 @@ class _LifeoraAppState extends State<LifeoraApp> {
       ),
     );
   }
-}
-
+  
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
