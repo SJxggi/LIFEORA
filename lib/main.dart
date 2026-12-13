@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/template_studio_screen.dart';
+import 'screens/template_studio_screen.dart';
 import 'app/app_config.dart';
 import 'data/template_data.dart';
 import 'screens/planner_screen.dart';
@@ -299,109 +300,7 @@ class OverviewTile extends StatelessWidget {
   }
 }
 
-class TemplateStudioScreen extends StatelessWidget {
-  const TemplateStudioScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final categories = <String, List<LifeoraTemplate>>{};
-    for (final template in lifeoraTemplates) {
-      categories.putIfAbsent(template.category, () => []).add(template);
-    }
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-      children: [
-        Text('Template Studio', style: theme.textTheme.headlineMedium?.copyWith(
-          fontWeight: FontWeight.w800,
-        )),
-        const SizedBox(height: 6),
-        Text(
-          'Ready-made plans you can make your own.',
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 18),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Icon(Icons.auto_awesome_rounded,
-                    color: theme.colorScheme.primary, size: 28),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Text(
-                    '20 free templates',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                const Chip(label: Text('All free')),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-        for (final entry in categories.entries) ...[
-          Text(entry.key, style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w800,
-          )),
-          const SizedBox(height: 10),
-          for (final template in entry.value)
-            Card(
-              margin: const EdgeInsets.only(bottom: 10),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16, vertical: 7,
-                ),
-                leading: CircleAvatar(
-                  backgroundColor: theme.colorScheme.primaryContainer,
-                  child: Icon(
-                    template.icon,
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
-                ),
-                title: Text(template.name, style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                )),
-                subtitle: Text(template.description),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (context) => Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(template.name,
-                          style: Theme.of(context).textTheme.headlineSmall),
-                        const SizedBox(height: 8),
-                        Text(template.description),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Template preview. Editing and saving plans will be added in a later stage.',
-                        ),
-                        const SizedBox(height: 16),
-                        FilledButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('Got it'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          const SizedBox(height: 10),
-        ],
-      ],
-    );
-  }
-}
+TemplateStudioScreen(preferences: widget.preferences),
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
