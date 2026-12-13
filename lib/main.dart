@@ -39,6 +39,7 @@ class _LifeoraAppState extends State<LifeoraApp> {
       ),
     );
   }
+}  
   
 class HomeShell extends StatefulWidget {
   const HomeShell({
