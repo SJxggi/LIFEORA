@@ -299,7 +299,6 @@ class OverviewTile extends StatelessWidget {
   }
 }
 
-TemplateStudioScreen(preferences: widget.preferences),
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
