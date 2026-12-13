@@ -66,7 +66,7 @@ class _HomeShellState extends State<HomeShell> {
     final pages = [
       DashboardScreen(onOpenTemplates: () => setState(() => selectedIndex = 2)),
       const PlannerScreen(),
-      const TemplateStudioScreen(),
+      TemplateStudioScreen(preferences: widget.preferences),
       const SimplePage(
         icon: Icons.menu_book_rounded,
         title: 'Journal',
