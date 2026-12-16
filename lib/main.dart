@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/template_studio_screen.dart';
 import 'app/app_config.dart';
 import 'screens/planner_screen.dart';
+import 'screens/journal_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
