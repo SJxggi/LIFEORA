@@ -67,11 +67,9 @@ class _HomeShellState extends State<HomeShell> {
       DashboardScreen(onOpenTemplates: () => setState(() => selectedIndex = 2)),
       const PlannerScreen(),
       TemplateStudioScreen(preferences: widget.preferences),
-      const SimplePage(
-        icon: Icons.menu_book_rounded,
-        title: 'Journal',
-        subtitle: 'A calm space for notes and reflections.',
-      ),
+      
+      JournalScreen(preferences: widget.preferences),
+      
       ProfileScreen(
         isDark: widget.isDark,
         onToggleTheme: widget.onToggleTheme,
