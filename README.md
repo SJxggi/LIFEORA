@@ -1,4 +1,4 @@
-# LIFEORA 2.0
+# LIFEORA
 
 <p align="center">
   <img src="assets/lifeora-preview.png" alt="LIFEORA 2.0 Preview" width="100%">
